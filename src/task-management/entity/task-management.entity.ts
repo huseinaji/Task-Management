@@ -1,5 +1,5 @@
-import { Column, DataType, ForeignKey, Model, Table } from "sequelize-typescript";
-import { TaskStatus } from "../tas-management.types";
+import { BelongsTo, Column, DataType, ForeignKey, Model, Table } from "sequelize-typescript";
+import { TaskStatus } from "../task-management.types";
 import { User } from "src/user/entity/user.entity";
 
 @Table({
@@ -35,11 +35,18 @@ export class TaskManagement extends Model {
     type: DataType.INTEGER,
     allowNull: true,
   })
-  declare assignedTo: User;
+  declare assignedTo: number;
+
+  @BelongsTo(() => User, { foreignKey: 'assignedTo'})
+  assigned: User
+
   @ForeignKey(() => User)
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
   })
-  declare createdBy: User;
+  declare createdBy: number;
+
+  @BelongsTo(() => User, { foreignKey: 'createdBy'})
+  creator: User
 }

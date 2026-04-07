@@ -24,7 +24,7 @@ module.exports = {
       status: {
         type: Sequelize.STRING,
         allowNull: false,
-        defaultValue: 'todo',
+        defaultValue: 'TODO',
       },
 
       requested_at: {

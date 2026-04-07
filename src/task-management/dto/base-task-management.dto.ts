@@ -1,5 +1,5 @@
 import { IsDate, IsEnum, IsNumber, IsOptional, IsString, MinLength } from "class-validator";
-import { TaskStatus } from "../tas-management.types";
+import { TaskStatus } from "../task-management.types";
 
 export class BaseTaskManagementDto {
   @IsString()
