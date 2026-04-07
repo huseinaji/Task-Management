@@ -8,14 +8,14 @@ import { accessTokenPayload } from "../types/access-token-payload.types";
 export abstract class BaseAbstractService<T extends Model> {
   abstract create(createDto: any): Promise<T>;
   abstract findAll(queryDto: any): Promise<T[]>;
-  abstract findOne(id: string): Promise<T>;
+  abstract findOne(id: number): Promise<T>;
   abstract update(updateOptions: object): Promise<T>;
-  abstract remove(id: string): Promise<boolean>;
+  abstract remove(id: number): Promise<boolean>;
   protected abstract validateExisting(entity: T | null): T;
 }
 
 export interface UpdateOptions<TDto=any> {
-  id: string;
+  id: number;
   updateDto: TDto;
 }
 
@@ -57,7 +57,7 @@ export abstract class BaseService<T extends Model> extends BaseAbstractService<T
     })
   }
 
-  async findOne(id: string, user?: accessTokenPayload): Promise<T> {
+  async findOne(id: number, user?: accessTokenPayload): Promise<T> {
     const entity = await this.model.findByPk(id)
     return this.validateExisting(entity);
   }
@@ -68,7 +68,7 @@ export abstract class BaseService<T extends Model> extends BaseAbstractService<T
     return entity;
   }
 
-  async remove(id: string, user?: accessTokenPayload): Promise<boolean> {
+  async remove(id: number, user?: accessTokenPayload): Promise<boolean> {
     const entity = await this.findOne(id);
     await entity.destroy();
     return true;

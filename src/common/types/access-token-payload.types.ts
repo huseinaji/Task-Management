@@ -4,7 +4,7 @@ export enum UserRole {
 }
 
 export interface accessTokenPayload {
-  sid: string;
+  sid: number;
   username: string;
   email: string;
   role: UserRole;

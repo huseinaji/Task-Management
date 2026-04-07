@@ -22,7 +22,7 @@ export class UserService extends BaseService<User>  {
     return super.findAll(query, pagination)
   }
 
-  findOne(id: string) {
+  findOne(id: number) {
     return super.findOne(id);
   }
 
