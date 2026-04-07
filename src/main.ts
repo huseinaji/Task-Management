@@ -17,7 +17,6 @@ async function bootstrap() {
       },
     }),
   );
-  console.log('env file', process.env.DB_PASSWORD)
 
   const sequelize = app.get(Sequelize)
   try {

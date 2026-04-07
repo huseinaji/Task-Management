@@ -51,7 +51,7 @@ export class TaskManagementController {
   @ApiOperation({ summary: 'Delete a task by param id'})
   @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
-  remove(@Param('id') id: number) {
-    return this.taskManagementService.remove(id);
+  remove(@Param('id') id: number, @Req() req: any) {
+    return this.taskManagementService.remove(id, req.user);
   }
 }

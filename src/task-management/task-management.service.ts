@@ -62,8 +62,12 @@ export class TaskManagementService extends BaseService<TaskManagement>{
     return taskData.update({...updateOptions.updateDto}, {where: {id: updateOptions.id}});
   }
 
-  async remove(id: number): Promise<boolean> {
-    return super.remove(id)
+  async remove(id: number, user: accessTokenPayload): Promise<boolean> {
+    const entity = await this.findOne(id);
+    
+    this.validateUpdate(entity.get({plain: true}), user)
+    await entity.destroy();
+    return true;
   }
 
   validateUpdate(plainEntity: TaskManagement, user: accessTokenPayload) {
