@@ -27,16 +27,6 @@ module.exports = {
         defaultValue: 'TODO',
       },
 
-      requested_at: {
-        type: Sequelize.DATE,
-        allowNull: true,
-      },
-
-      started_at: {
-        type: Sequelize.DATE,
-        allowNull: true,
-      },
-
       due_date: {
         type: Sequelize.DATE,
         allowNull: true,

@@ -21,11 +21,6 @@ export class TaskManagement extends Model {
   @Column({
     type: DataType.DATE
   })
-  declare requestedAt: Date;
-  @Column({
-    type: DataType.DATE
-  })
-  declare startedAt: Date;
   @Column({
     type: DataType.DATE
   })

@@ -13,10 +13,6 @@ export class BaseTaskManagementDto {
   @IsEnum(TaskStatus)
   status: TaskStatus;
   @IsDate()
-  requestedAt: Date;
-  @IsDate()
-  startedAt: Date;
-  @IsDate()
   @Type(() => Date)
   dueDate: Date;
   @IsNumber()
